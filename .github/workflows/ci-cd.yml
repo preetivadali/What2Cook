@@ -15,6 +15,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      VITE_API_URL: https://what2cook-l64p.onrender.com
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -30,5 +33,9 @@ jobs:
 
       - name: Build frontend
         run: npm run build
-        env:
-          VITE_API_URL: https://what2cook-l64p.onrender.com
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npx playwright test --project=chromium
