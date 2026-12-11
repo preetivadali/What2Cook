@@ -2,6 +2,35 @@
 import { test, expect } from '@playwright/test';
 
 test('user can search, save, and delete a recipe', async ({ page }) => {
+
+  test.setTimeout(120000);
+
+  // Print browser errors
+  page.on('pageerror', error => {
+    console.log('Browser error:', error.message);
+  });
+
+  // Print console errors
+  page.on('console', message => {
+    if (message.type() === 'error') {
+      console.log('Console error:', message.text());
+    }
+  });
+
+  // Print failed network requests
+  page.on('requestfailed', request => {
+    console.log('Failed request:', request.url());
+    console.log('Reason:', request.failure()?.errorText);
+  });
+
+  // Print recipe API response status
+  page.on('response', response => {
+    if (response.url().includes('/api/recipes')) {
+      console.log('API URL:', response.url());
+      console.log('API status:', response.status());
+    }
+  });
+
   await page.goto('/');
 
   await page.getByLabel('What would you like to eat?')
@@ -19,7 +48,13 @@ test('user can search, save, and delete a recipe', async ({ page }) => {
 
   const recipeCard = page.locator('a[href^="/recipe/"]').first();
 
-  await expect(recipeCard).toBeVisible({ timeout: 15000 });
+  try {
+    await expect(recipeCard).toBeVisible({ timeout: 90000 });
+  } catch (error) {
+    console.log('Current URL:', page.url());
+    console.log('Page content:', await page.locator('body').innerText());
+    throw error;
+  }
 
   await recipeCard.click();
 
