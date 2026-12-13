@@ -63,7 +63,7 @@ function About() {
 
         <section className="mx-auto mt-16 max-w-3xl rounded-2xl bg-green-600 px-6 py-10 text-center text-white sm:px-10">
           <h2 className="text-2xl font-bold sm:text-3xl">
-            Ready to find your next meal?
+          Ready to find your next meal? 😋
           </h2>
 
           <p className="mt-3 leading-7 text-green-50">
